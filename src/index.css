@@ -1,0 +1,281 @@
+:root {
+  color: #0f172a;
+  background-color: #eff6ff;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top, rgba(124, 58, 237, 0.08), transparent 25%),
+    linear-gradient(135deg, #eef2ff 0%, #f8fbff 45%, #eff6ff 100%);
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+#root { min-height: 100vh; }
+
+.app-shell {
+  min-height: 100vh;
+  padding: 24px;
+  color: #122033;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.app-shell.dark {
+  color: #eff6ff;
+  background:
+    radial-gradient(circle at top, rgba(56, 189, 248, 0.08), transparent 25%),
+    linear-gradient(135deg, #020617 0%, #111827 45%, #172554 100%);
+}
+
+.container {
+  width: min(1200px, 100%);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.hero-card,
+.panel,
+.stat-card {
+  border-radius: 24px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 18px 50px rgba(15, 23, 42, 0.12);
+  backdrop-filter: blur(14px);
+}
+
+.app-shell.dark .hero-card,
+.app-shell.dark .panel,
+.app-shell.dark .stat-card {
+  background: rgba(15, 23, 42, 0.9);
+  border-color: rgba(148, 163, 184, 0.2);
+  box-shadow: 0 18px 50px rgba(15, 23, 42, 0.45);
+}
+
+.hero-card {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 24px;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.35em;
+  font-size: 0.72rem;
+  color: #6366f1;
+}
+
+.app-shell.dark .eyebrow { color: #c4b5fd; }
+
+h1, h2, h3, p { margin: 0; }
+
+h1 {
+  font-size: clamp(2rem, 7vw, 3.2rem);
+  line-height: 1.1;
+  margin-bottom: 10px;
+}
+
+h2 { font-size: 1.15rem; }
+
+.hero-text {
+  max-width: 640px;
+  color: #334155;
+}
+
+.app-shell.dark .hero-text,
+.app-shell.dark .employee-copy p,
+.app-shell.dark label { color: #dbe4f0; }
+
+.stat-card {
+  min-width: 180px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  text-align: right;
+}
+
+.stat-card strong { font-size: 2rem; }
+
+.stat-card span {
+  font-size: 0.95rem;
+  color: #475569;
+}
+
+.app-shell.dark .stat-card span,
+.app-shell.dark .chip,
+.app-shell.dark .empty-state p { color: #cbd5e1; }
+
+.dashboard-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 20px; }
+
+.panel { padding: 18px; }
+
+.panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 10px;
+  border-radius: 999px;
+  background: rgba(99, 102, 241, 0.12);
+  color: #4338ca;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.app-shell.dark .chip {
+  background: rgba(129, 140, 248, 0.14);
+  color: #ddd6fe;
+}
+
+.employee-form,
+.search-grid { display: grid; gap: 12px; }
+
+label {
+  display: grid;
+  gap: 6px;
+  color: #1f2937;
+  font-size: 0.95rem;
+}
+
+input,
+select {
+  width: 100%;
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.88);
+  color: inherit;
+}
+
+.app-shell.dark input,
+.app-shell.dark select {
+  background: rgba(30, 41, 59, 0.92);
+  border-color: rgba(148, 163, 184, 0.22);
+}
+
+.form-actions,
+.card-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.primary-button,
+.ghost-button,
+.danger-button,
+.theme-button {
+  border: none;
+  border-radius: 999px;
+  padding: 10px 14px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: transform 0.12s ease, opacity 0.12s ease;
+}
+
+.primary-button:hover,
+.ghost-button:hover,
+.danger-button:hover,
+.theme-button:hover { transform: translateY(-1px); }
+
+.primary-button { background: linear-gradient(135deg, #6366f1, #8b5cf6); color: white; }
+.ghost-button,
+.theme-button { background: rgba(148, 163, 184, 0.18); color: inherit; }
+.danger-button { background: rgba(248, 113, 113, 0.14); color: #b91c1c; }
+.app-shell.dark .danger-button { color: #fecaca; }
+
+.employee-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+
+.employee-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 18px;
+  background:
+    linear-gradient(145deg, rgba(255,255,255,0.96), rgba(248,250,252,0.92));
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.10);
+}
+
+.app-shell.dark .employee-card {
+  background: rgba(17, 24, 39, 0.92);
+  border-color: rgba(148, 163, 184, 0.18);
+}
+
+.employee-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.avatar-badge {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #fff;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  box-shadow: inset 0 -4px 10px rgba(255,255,255,0.18);
+}
+
+.department-tag {
+  display: inline-flex;
+  width: fit-content;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(99, 102, 241, 0.12);
+  color: #4338ca;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.app-shell.dark .department-tag {
+  background: rgba(129, 140, 248, 0.14);
+  color: #ddd6fe;
+}
+
+.employee-copy { display: grid; gap: 4px; }
+.employee-copy h3 { font-size: 1.02rem; }
+ .employee-copy p:last-child { color: #475569; }
+ .app-shell.dark .employee-copy p:last-child { color: #cbd5e1; }
+
+@media (max-width: 980px) {
+  .dashboard-grid,
+  .hero-card { grid-template-columns: 1fr; flex-direction: column; }
+  .stat-card { text-align: left; }
+}
+
+@media (max-width: 640px) {
+  .app-shell { padding: 12px; }
+  .panel,
+  .hero-card { padding: 14px; }
+  .card-actions,
+  .form-actions { flex-direction: column; }
+  .card-actions button,
+  .form-actions button { width: 100%; }
+}
